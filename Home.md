@@ -6,12 +6,12 @@ WORK IN PROGRESS!X!!1!11!!
 
 The wiki is broken into 2 major sections:
 # Development
-* [Setup](development-setup.md)
-* [Beyond the Sample](development-beyond-sample.md) (aka making my own)
-* [InputRequests](development-input-requests.md)
-* [MoveInputRequests](development-move-input-requests.md)
-* [Responses](development-responses.md)
-* [Adjustments](development-adjusments.md)
-* [Conditions](development-conditions.md)
+* [Setup](development-setup)
+* [Beyond the Sample](development-beyond-sample) (aka making my own)
+* [InputRequests](development-input-requests)
+* [MoveInputRequests](development-move-input-requests)
+* [Responses](development-responses)
+* [Adjustments](development-adjusments)
+* [Conditions](development-conditions)
 # Samples
 Coming soon!
