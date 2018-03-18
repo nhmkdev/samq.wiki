@@ -1,6 +1,6 @@
 # Welcome to the SAMQ wiki!
 
-WORK IN PROGRESS!X!!1!11!! 
+This should definitely be considered a WORK IN PROGRESS. 
 
 [Demonstration](https://samq.nhmk.com) 
 
