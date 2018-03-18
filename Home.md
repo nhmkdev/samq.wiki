@@ -6,6 +6,8 @@ WORK IN PROGRESS!X!!1!11!!
 
 The wiki is broken into 2 major sections:
 # Development
+This project was developed with [PhpStorm](https://www.jetbrains.com/phpstorm/). The function comment style is geared toward that IDE.
+
 * [Setup](development-setup)
 * [Beyond the Sample](development-beyond-sample) (aka making my own)
 * [InputRequests](development-input-requests)

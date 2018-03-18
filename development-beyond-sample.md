@@ -34,6 +34,8 @@ Example
 ```
 The text indicated would be displayed. There would be no responses for the user to select (a dead end!). 
 
+InputRequests are registered with the engine using the ```$samqCore->addRequest``` call, indicating a unique identifier to associate with the InputRequest.
+
 ## Response
 Responses link the current Input Request to the next. By selecting a response the user is transitioned to the indicated destination. When a response is selected data is POST'd to the engine to indicate the transition.
 
@@ -47,7 +49,7 @@ This response would have the text ```Choice 1``` and a destination of ```destina
 There are a number of calls that must be made for the engine to function.
 
 ## Start a php session
-[Learn more about PHP Session](https://secure.php.net/manual/en/function.session-start.php)
+[Learn more about the PHP Session](https://secure.php.net/manual/en/function.session-start.php)
 This is not absolutely required depending on the functionality you intend to use. Anything involving conditions / adjustments requires a session. 
 ```
 session_start();
@@ -60,7 +62,7 @@ include_once dirname(__FILE__) . '/core/core_include.php';
 ```
 
 ## Initialize the engine
-This creates a new core for use throughout the rest of the code. It also specifies the initial/default InputRequest ```sample_01```. Finally the POST path is specified. This is critical as every time the user clicks on a response the data is POST'd to the path specified.
+This creates a new core for use throughout the rest of the code. It also specifies the initial/default InputRequest ```sample_01```. Finally the POST path is specified. This is critical as every time the user clicks on a response the data is POST'd to the path specified. Also the $samqCore variable is global so you can easily use it in files like the sample sample_input_requests.php.
 ```
 define("SAMQ_POST_PATH", "/");
 $samqCore = new SAMQCore('salty!', 'sample_01', SAMQ_POST_PATH);
@@ -110,3 +112,6 @@ MapUtils::getXY($sampleRequestMap, 2, 1)
 ```
 
 In that single mammoth call there are numerous conditions, adjustments, and a response created. The main goal was to allow the author to create and completely define an InputRequest in a single command.
+
+# Trying things out
+The best way to move forward is to mess with the sample_input_requests.php file. Make some new InputRequests. Tweak the existing. Try to add another map. As you move forward you will likely want to organize your requests across multiple files like the sample_input_requests.php file. 
