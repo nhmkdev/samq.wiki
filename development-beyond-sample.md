@@ -89,7 +89,7 @@ This performs a GET with no data so the engine defaults to the InputRequest spec
 ## Additional
 There is other functionality related to request codes (think old game passwords) and jumping directly to a request by id, but those are not critical unless needed.
 
-# Concise Coding
+# Compact Coding
 The sample InputRequests included in the sample_input_requests.php file are quite compact. The engine was built with this in mind to avoid the need to create excessive variables.
 
 Example from the file:
