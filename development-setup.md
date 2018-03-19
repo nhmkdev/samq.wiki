@@ -13,4 +13,4 @@
 1. Make changes in the index.php and sample_input_requests.php files. Avoid making any changes to the files in the other folders as those are either tests or the engine itself.
 2. Reload the browser!
 
-When you are ready... Move onto [Beyond the Sample](development-beyond-sample)
+When you are ready... Move onto [Beyond the Sample](development-beyond-sample).
