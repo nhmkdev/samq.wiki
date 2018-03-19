@@ -25,14 +25,14 @@ This response will not be displayed.
 #### Condition Checks
 There are six methods that allow conditions to be specified. They are divided into two groups.
 ##### Any
-If any of the specified conditions match the resulting state will be returned.
+If any of the specified conditions pass the resulting state will be returned.
 ```
 setHiddenOnAnyConditions
 setDisabledOnAnyConditions
 setEnabledOnAnyConditions
 ```
 ##### All
-If all of the specified conditions match the resulting state will be returned.
+If all of the specified conditions pass the resulting state will be returned.
 ```
 setHiddenOnAllConditions
 setDisabledOnAllConditions
