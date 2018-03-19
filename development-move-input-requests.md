@@ -8,7 +8,7 @@ The command response is an option that appears in the middle of the direction bu
 Any additional responses are shown below the direction buttons.
 
 ## Map Generation
-```MapUtils``` is a collection of utility methods to help with the creation of maps of MoveInputRequests. 
+```MapUtils``` is a class with a collection of static utility methods to help with the creation of maps of MoveInputRequests. 
 
 The map utilities always operate on an X x Y grid (0,0 is the top left and X,Y is the bottom right). The grid should not be disjointed. It should always be rectangular. This is just how it is (not impossible to support non-rectangular...).
 
@@ -43,7 +43,7 @@ The ```REGION``` and ```______``` items are described above. The quoted text tha
 #### Overriding Auto-Generation
 When the map is generated anything null will be considered inaccessible and anything non-null is considered accessible. All directions from an accessible location will be checked to see if a link should be automatically created. This may incorrectly link two or more locations together that you do not want connected.
 The characters ```n e s w``` each signify a valid exit to check. If you accidently specify one that does not lead to another accessible location it will be ignored. If a given direction is not in the string that direction will not be accessible. For example, the two entries in the top right will not link to one another because the left item does not have ```e``` in the string and the right item does not have ```w``` in the string. The ```x``` character is just used as a character to fill the spacing out to 6 characters. 
-#### Code Confusion
+#### Note: Code Confusion 
 This is just a note for anyone paying close attention to how the array is laid out for the map. Accessing an item in the map would require specifying the y then the x value: ```$sampleMapLayout[$y][$x]```
 The opposite would be a confusing mess. To work around this issue you should use the ```MapUtils::getXY``` method to perform the lookup. 
 
