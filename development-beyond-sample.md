@@ -2,7 +2,7 @@
 
 # How does this all work?
 
-This section assumes you have been through the demonstration: [Demonstration](https://samq.nhmk.com)
+This section assumes you have been through the [demonstration](https://samq.nhmk.com).
 
 ## Adjustments
 Adjustments enable the creator to make changes to php session based variables. These variables then can be used to track state and make logical decisions on what information to present to the user.
@@ -46,10 +46,10 @@ Response::with('Choice 1', 'destination_01');
 This response would have the text ```Choice 1``` and a destination of ```destination_01```.
 
 # Index.php (critical calls)
-There are a number of calls that must be made for the engine to function.
+There are a number of calls that must be made for the engine to function. See the sample index.php (in the root folder).
 
 ## Start a php session
-[Learn more about the PHP Session](https://secure.php.net/manual/en/function.session-start.php)
+[Learn more about the PHP Session](https://secure.php.net/manual/en/function.session-start.php).
 This is not absolutely required depending on the functionality you intend to use. Anything involving conditions / adjustments requires a session. 
 ```
 session_start();
