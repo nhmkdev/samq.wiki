@@ -113,5 +113,25 @@ MapUtils::getXY($sampleRequestMap, 2, 1)
 
 In that single mammoth call there are numerous conditions, adjustments, and a response created. The main goal was to allow the author to create and completely define an InputRequest in a single command.
 
+## Breaking down the sample
+
+```
+MapUtils::getXY($sampleRequestMap, 2, 1) <<<< gets the location on the map at 2,1
+    ->setNorthResponse( <<<< override the default north response
+        MoveInputRequest::createMoveResponse('n', 'sample_map_02_00') <<<< make a new move input request
+            ->setEnabledOnAnyConditions(EqualCondition::with(KEY_USED, 1)) <<<< enable the response if the key has been used 
+            ->setDefaultState(ResponseState::Disabled)) <<<< default the response to being disabled
+    ->setCommandResponse( <<<< setup a command response (the middle button)
+        Response::with('Unlock', 'sample_map_02_01') <<<< setup a basic response with the text and destination indicated
+            ->setEnabledOnAllConditions(EqualCondition::with(KEY, 1)) <<<< Enable this response if the key is in the inventory
+            ->setHiddenOnAnyConditions([ <<<< setup all the conditions to hide this response
+                EqualCondition::with(KEY_USED, 1), <<<< hide if the key is used
+                NotEqualCondition::with(KEY, 1) <<<< hide if the key is not in the inventory (this is where order of evaluation is critical)
+            ])
+            ->setDefaultState(ResponseState::Disabled) <<<< default the response to disabled
+            ->setAdjustments(Adjustment::with(KEY_USED, 1)) <<<< if the response is selected change the key used state
+    );
+```
+
 # Trying things out
 The best way to move forward is to mess with the sample_input_requests.php file. Make some new InputRequests. Tweak the existing. Try to add another map. As you move forward you will likely want to organize your requests across multiple files like the sample_input_requests.php file. 
