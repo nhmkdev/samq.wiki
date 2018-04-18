@@ -74,6 +74,15 @@ MapUtils::getXY($sampleRequestMap, 4, 4)
 ```
 The above customization places a key in a location and offers the ability (command response) to pick it up.
 
+```
+MapUtils::getXY($sampleRequestMap, 2, 2)
+    ->setNorthResponse(
+        MoveInputRequest::createMoveResponse('n', 'sample_map_02_01')
+            ->setEnabledOnAnyConditions(EqualCondition::with(KEY_USED, 1))
+            ->setDefaultState(ResponseState::Disabled));
+```
+The above customization adjusts the north movement to use a new request with some custom state handling. See the method descriptions in the code for more details.
+
 ### Register the map
 Finally after all the adjustments you need to register all of the MoveInputRequests with the engine. ```MapUtils::addRequests``` helps with this. 
 ```
