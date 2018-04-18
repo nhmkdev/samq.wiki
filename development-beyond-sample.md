@@ -116,20 +116,33 @@ In that single mammoth call there are numerous conditions, adjustments, and a re
 ## Breaking down the sample
 
 ```
-MapUtils::getXY($sampleRequestMap, 2, 1) <<<< gets the location on the map at 2,1
-    ->setNorthResponse( <<<< override the default north response
-        MoveInputRequest::createMoveResponse('n', 'sample_map_02_00') <<<< make a new move input request
-            ->setEnabledOnAnyConditions(EqualCondition::with(KEY_USED, 1)) <<<< enable the response if the key has been used 
-            ->setDefaultState(ResponseState::Disabled)) <<<< default the response to being disabled
-    ->setCommandResponse( <<<< setup a command response (the middle button)
-        Response::with('Unlock', 'sample_map_02_01') <<<< setup a basic response with the text and destination indicated
-            ->setEnabledOnAllConditions(EqualCondition::with(KEY, 1)) <<<< Enable this response if the key is in the inventory
-            ->setHiddenOnAnyConditions([ <<<< setup all the conditions to hide this response
-                EqualCondition::with(KEY_USED, 1), <<<< hide if the key is used
-                NotEqualCondition::with(KEY, 1) <<<< hide if the key is not in the inventory (this is where order of evaluation is critical)
+// gets the location on the map at 2,1
+MapUtils::getXY($sampleRequestMap, 2, 1) 
+    // override the default north response
+    ->setNorthResponse( 
+        // make a new move input request
+        MoveInputRequest::createMoveResponse('n', 'sample_map_02_00') 
+            // enable the response if the key has been used
+            ->setEnabledOnAnyConditions(EqualCondition::with(KEY_USED, 1))  
+            // default the response to being disabled
+            ->setDefaultState(ResponseState::Disabled)) 
+    // setup a command response (the middle button)
+    ->setCommandResponse( 
+        // setup a basic response with the text and destination indicated
+        Response::with('Unlock', 'sample_map_02_01') 
+            // Enable this response if the key is in the inventory
+            ->setEnabledOnAllConditions(EqualCondition::with(KEY, 1)) 
+            // setup all the potential conditions to hide this response
+            ->setHiddenOnAnyConditions([ 
+                // hide if the key is used
+                EqualCondition::with(KEY_USED, 1), 
+                // hide if the key is not in the inventory (this is where order of evaluation is critical)
+                NotEqualCondition::with(KEY, 1) 
             ])
-            ->setDefaultState(ResponseState::Disabled) <<<< default the response to disabled
-            ->setAdjustments(Adjustment::with(KEY_USED, 1)) <<<< if the response is selected change the key used state
+            // default the response to disabled
+            ->setDefaultState(ResponseState::Disabled) 
+            // if the response is selected change the key used state
+            ->setAdjustments(Adjustment::with(KEY_USED, 1)) 
     );
 ```
 
